@@ -1,159 +1,238 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>顺丰快递 - 联系配送小哥</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#e60012">
+<title>配送服务 - 联系配送小哥</title>
 
 <style>
-:root {
-  --sf-red: #e60012;
-  --sf-dark: #bd0010;
-  --sf-bg: #f5f5f5;
-}
-
 * {
   box-sizing: border-box;
+}
+
+:root {
+  --red: #e60012;
+  --dark: #171717;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: linear-gradient(160deg, #fff 0%, #fff5f5 55%, #ffe5e5 100%);
   color: #222;
+  background: #eaf3fb;
+}
+
+/* 背景 */
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg,
+      rgba(255,255,255,.05) 0%,
+      rgba(255,255,255,.15) 35%,
+      rgba(255,255,255,.82) 100%),
+    linear-gradient(160deg,#69a9e8,#d9eafa 55%,#f7f8fa);
+}
+
+.sun {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  top: 5%;
+  right: -60px;
+  filter: blur(3px);
+}
+
+.cloud {
+  position: absolute;
+  width: 180px;
+  height: 55px;
+  border-radius: 60px;
+  background: rgba(255,255,255,.65);
+  filter: blur(8px);
+}
+
+.cloud.one {
+  top: 16%;
+  left: -30px;
+}
+
+.cloud.two {
+  top: 29%;
+  right: -50px;
+  transform: scale(1.3);
+}
+
+.scene {
+  position: absolute;
+  top: 25%;
+  width: 100%;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.van {
+  font-size: clamp(95px,25vw,160px);
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,.15));
+}
+
+.courier {
+  font-size: clamp(110px,29vw,175px);
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,.12));
+}
+
+.city {
+  position: absolute;
+  bottom: 10%;
+  width: 100%;
+  height: 150px;
+  background:
+    linear-gradient(90deg,
+      transparent 0 3%,
+      rgba(95,125,155,.25) 3% 9%,
+      transparent 9% 12%,
+      rgba(95,125,155,.3) 12% 20%,
+      transparent 20% 25%,
+      rgba(95,125,155,.25) 25% 35%,
+      transparent 35% 40%,
+      rgba(95,125,155,.3) 40% 49%,
+      transparent 49% 54%,
+      rgba(95,125,155,.25) 54% 66%,
+      transparent 66% 70%,
+      rgba(95,125,155,.3) 70% 82%,
+      transparent 82%);
+  opacity: .7;
+}
+
+/* 页面布局 */
+.page {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 45px 18px 30px;
 }
 
 .header {
   width: 100%;
-  padding: 28px 20px 35px;
-  background: linear-gradient(135deg, #e60012, #bd0010);
-  text-align: center;
-  color: white;
-  border-radius: 0 0 28px 28px;
-  box-shadow: 0 5px 18px rgba(230,0,18,.18);
+  max-width: 440px;
+  margin-bottom: 30px;
 }
 
-.logo {
-  font-size: 34px;
+.brand {
+  color: #171717;
+  font-size: 30px;
   font-weight: 900;
-  letter-spacing: 3px;
-}
-
-.logo-sub {
-  font-size: 12px;
-  margin-top: 5px;
-  opacity: .9;
   letter-spacing: 2px;
 }
 
-.banner {
-  margin-top: 25px;
-  font-size: 45px;
+.brand span {
+  color: var(--red);
 }
 
-.header h2 {
-  margin: 12px 0 0;
-  font-size: 22px;
+.slogan {
+  color: #333;
+  font-size: 14px;
+  margin-top: 8px;
+  font-weight: 600;
 }
 
-.main-content {
-  width: 90%;
-  max-width: 380px;
-  margin-top: 30px;
-  padding: 32px 22px;
-  background: white;
-  border-radius: 20px;
+.card {
+  width: 100%;
+  max-width: 440px;
+  margin: auto 0;
+  padding: 35px 24px;
+  border-radius: 25px;
+  background: rgba(255,255,255,.91);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 15px 45px rgba(0,0,0,.14);
   text-align: center;
-  box-shadow: 0 6px 25px rgba(0,0,0,.07);
 }
 
-.avatar {
-  width: 82px;
-  height: 82px;
+.icon {
+  width: 78px;
+  height: 78px;
   margin: 0 auto 18px;
   border-radius: 50%;
-  background: #fff0f0;
-  border: 2px solid #ffe0e0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 43px;
+  background: #fff0f1;
+  font-size: 42px;
 }
 
-.main-content h1 {
-  font-size: 23px;
-  margin: 5px 0 12px;
+.card h1 {
+  font-size: 27px;
+  margin: 0 0 12px;
+  font-weight: 850;
 }
 
 .desc {
   font-size: 14px;
-  color: #888;
-  margin-bottom: 25px;
+  color: #777;
+  line-height: 1.8;
+  margin-bottom: 28px;
 }
 
-button {
+/* 联系按钮 */
+.call-main {
+  width: 100%;
+  padding: 17px 12px;
   border: none;
-  cursor: pointer;
-  font-family: inherit;
+  border-radius: 40px;
+  background: linear-gradient(100deg,#fa2638,#c90012);
+  color: white;
+  font-size: 19px;
   font-weight: bold;
+  box-shadow: 0 8px 20px rgba(230,0,18,.2);
+  cursor: pointer;
 }
 
-#callButton {
-  width: 100%;
-  padding: 16px;
-  border-radius: 30px;
-  background: linear-gradient(90deg, #e60012, #ff3444);
-  color: white;
-  font-size: 18px;
-  box-shadow: 0 5px 15px rgba(230,0,18,.2);
+.call-main:active {
+  transform: scale(.98);
 }
 
-#callButton:disabled {
-  background: #aaa;
-}
-
-#hangupButton {
-  width: 100%;
-  padding: 13px;
-  margin-top: 12px;
-  border-radius: 30px;
-  background: #555;
-  color: white;
-  font-size: 16px;
-}
-
-#hangupButton:disabled {
-  display: none;
-}
-
-#callStatus {
-  margin-top: 18px;
-  font-size: 14px;
+.status {
+  margin-top: 20px;
   color: #888;
+  font-size: 14px;
+  min-height: 20px;
 }
 
 .footer {
-  margin: 30px 15px;
+  max-width: 440px;
+  width: 100%;
   text-align: center;
+  padding: 25px 10px 5px;
   font-size: 13px;
+  color: #555;
   line-height: 2;
-  color: #999;
 }
 
-/* 中间弹窗 */
+.footer strong {
+  color: var(--red);
+}
+
+/* 中央拨号弹窗 */
 .modal-mask {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.55);
+  z-index: 9999;
   display: none;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
   padding: 20px;
+  background: rgba(0,0,0,.5);
 }
 
 .modal-mask.show {
@@ -162,295 +241,458 @@ button {
 
 .modal {
   width: 100%;
-  max-width: 320px;
-  background: white;
-  border-radius: 16px;
-  padding: 28px 22px 22px;
+  max-width: 340px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 30px 22px 24px;
   text-align: center;
-  box-shadow: 0 10px 40px rgba(0,0,0,.2);
-  animation: pop .2s ease;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  animation: popup .2s ease;
 }
 
-@keyframes pop {
+@keyframes popup {
   from {
-    transform: scale(.88);
     opacity: 0;
+    transform: scale(.9);
   }
   to {
-    transform: scale(1);
     opacity: 1;
+    transform: scale(1);
   }
 }
 
-.modal h3 {
-  font-size: 18px;
+.modal h2 {
+  font-size: 19px;
   margin: 0 0 22px;
-  color: #333;
 }
 
 .phone-number {
-  font-size: 27px;
-  font-weight: bold;
-  color: #e60012;
-  margin-bottom: 26px;
+  font-size: 29px;
+  font-weight: 850;
+  color: var(--red);
   letter-spacing: 1px;
+  margin-bottom: 28px;
 }
 
-.modal-buttons {
+.buttons {
   display: flex;
   gap: 12px;
 }
 
-.modal-buttons button {
+.buttons button {
   flex: 1;
-  padding: 13px 0;
-  border-radius: 25px;
-  font-size: 16px;
+  height: 49px;
+  border: none;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-.cancel-btn {
-  background: #f1f1f1;
+.cancel {
+  background: #f0f0f2;
   color: #555;
 }
 
-.dial-btn {
-  background: #e60012;
+.dial {
+  background: linear-gradient(100deg,#f21c2b,#c90012);
   color: white;
 }
 
+@media(max-height:700px) {
+  .page {
+    padding-top: 20px;
+  }
+  .card {
+    padding: 24px 20px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<div class="header">
-  <div class="logo">顺丰速运</div>
-  <div class="logo-sub">SF EXPRESS</div>
-  <div class="banner">🚚</div>
-  <h2>您的包裹正在配送中</h2>
-</div>
+<!-- 背景 -->
+<div class="background">
+  <div class="sun"></div>
+  <div class="cloud one"></div>
+  <div class="cloud two"></div>
 
-<div class="main-content">
-
-  <div class="avatar">🛵</div>
-
-  <h1>联系配送小哥</h1>
-
-  <div class="desc">
-    如需咨询配送进度，请联系配送人员
+  <div class="scene">
+    <div class="van">🚚</div>
+    <div class="courier">🧑‍✈️</div>
   </div>
 
-  <button id="callButton" onclick="showCallModal()">
-    📞 联系配送小哥
-  </button>
-
-  <button id="hangupButton" onclick="hangupCall()" disabled>
-    挂断通话
-  </button>
-
-  <div id="callStatus">等待联系</div>
-
-  <audio id="audioRemote" autoplay></audio>
-
+  <div class="city"></div>
 </div>
 
-<div class="footer">
-  配送服务 · 便捷沟通 · 安心送达
-</div>
+<!-- 主页面 -->
+<main class="page">
 
-<!-- 联系电话弹窗 -->
+  <header class="header">
+    <div class="brand"><span>SF</span> 顺丰速运</div>
+    <div class="slogan">更快 · 更好 · 更有温度</div>
+  </header>
+
+  <section class="card">
+
+    <div class="icon">📦</div>
+
+    <h1>联系配送小哥</h1>
+
+    <div class="desc">
+      如需咨询配送进度，请联系配送人员
+    </div>
+
+    <button class="call-main" id="callButton">
+      ☎ 联系配送小哥
+    </button>
+
+    <div class="status" id="callStatus">
+      等待联系
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <strong>配送服务</strong><br>
+    用心服务 · 安心送达
+  </footer>
+
+</main>
+
+<!-- 默认隐藏的拨号弹窗 -->
 <div class="modal-mask" id="callModal">
+
   <div class="modal">
 
-    <h3>联系配送小哥</h3>
+    <h2>联系配送小哥</h2>
 
-    <div class="phone-number">13888888888</div>
+    <div class="phone-number">
+      13888888888
+    </div>
 
-    <div class="modal-buttons">
-      <button class="cancel-btn" onclick="closeCallModal()">
+    <div class="buttons">
+
+      <button class="cancel" id="cancelButton">
         取消
       </button>
 
-      <button class="dial-btn" onclick="confirmDial()">
-        拨号
+      <button class="dial" id="dialButton">
+        ☎ 拨号
       </button>
+
     </div>
 
   </div>
+
 </div>
 
-<script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jssip@3.0.10/dist/jssip.min.js"></script>
+<audio id="audioRemote" autoplay playsinline></audio>
+
+<!-- JsSIP -->
+<script src="https://cdn.jsdelivr.net/npm/jssip@3.10.1/dist/jssip.min.js"></script>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
 
-  const socket = new JsSIP.WebSocketInterface(
-    'wss://xin.anjre.cn:8089/ws'
-  );
+// ==============================
+// SIP 配置
+// ==============================
 
-  const configuration = {
-    sockets: [socket],
-    uri: 'sip:80000@xin.anjre.cn',
-    password: '请替换为新密码',
-    display_name: '网页客户',
-    session_timers: false,
-    register: true
-  };
+const SIP_WS_URL = 'wss://xin.anjre.cn:8089/ws';
 
-  const ua = new JsSIP.UA(configuration);
+const SIP_URI = 'sip:80000@xin.anjre.cn';
 
-  let session = null;
-  let isCalling = false;
+const SIP_PASSWORD = '请填写你的SIP密码';
 
-  const callButton = document.getElementById('callButton');
-  const hangupButton = document.getElementById('hangupButton');
-  const statusDisplay = document.getElementById('callStatus');
-  const remoteAudio = document.getElementById('audioRemote');
-  const callModal = document.getElementById('callModal');
+const CALL_TARGET = 'sip:10011@xin.anjre.cn';
 
-  ua.start();
+// ==============================
+// 页面元素
+// ==============================
 
-  ua.on('registered', () => {
-    console.log('注册成功');
-  });
+const callButton = document.getElementById('callButton');
 
-  ua.on('registrationFailed', e => {
-    console.error('注册失败', e);
-  });
+const callModal = document.getElementById('callModal');
 
-  ua.on('disconnected', () => {
-    console.warn('SIP WebSocket断开');
-  });
+const cancelButton = document.getElementById('cancelButton');
 
-  function updateStatus(text) {
-    statusDisplay.textContent = text;
-  }
+const dialButton = document.getElementById('dialButton');
 
-  // 点击联系配送小哥，显示弹窗
-  window.showCallModal = function () {
-    if (isCalling) return;
-    callModal.classList.add('show');
-  };
+const callStatus = document.getElementById('callStatus');
 
-  // 点击取消，关闭弹窗
-  window.closeCallModal = function () {
-    callModal.classList.remove('show');
-  };
+const audioRemote = document.getElementById('audioRemote');
 
-  // 点击拨号，正式启动WebRTC
-  window.confirmDial = function () {
+let ua = null;
 
-    closeCallModal();
+let session = null;
 
-    if (isCalling) return;
+let isCalling = false;
 
-    if (!ua.isRegistered()) {
-      updateStatus("SIP账号尚未注册，请稍后重试");
-      return;
-    }
 
-    makeWebRTCCall();
-  };
+// ==============================
+// 弹窗控制
+// ==============================
 
-  // 原有WebRTC呼叫逻辑
-  function makeWebRTCCall() {
+// 点击联系配送小哥，才显示拨号框
 
-    isCalling = true;
+callButton.addEventListener('click', function() {
 
-    callButton.disabled = true;
-    hangupButton.disabled = false;
+  if (isCalling) return;
 
-    updateStatus("拨号中...");
-
-    try {
-
-      session = ua.call('sip:10011@xin.anjre.cn', {
-        mediaConstraints: {
-          audio: true,
-          video: false
-        },
-        rtcOfferConstraints: {
-          offerToReceiveAudio: 1,
-          offerToReceiveVideo: 0
-        }
-      });
-
-      session.on('peerconnection', function (e) {
-
-        const pc = e.peerconnection;
-
-        pc.addEventListener('track', function (event) {
-          if (event.streams && event.streams[0]) {
-            remoteAudio.srcObject = event.streams[0];
-            remoteAudio.play().catch(err => {
-              console.warn('播放失败:', err);
-            });
-          }
-        });
-
-      });
-
-      session.on('sending', () => {
-        updateStatus("拨号中...");
-      });
-
-      session.on('progress', () => {
-        updateStatus("振铃中，正在为您接听...");
-      });
-
-      session.on('accepted', () => {
-        updateStatus("通话中");
-      });
-
-      session.on('ended', () => {
-        updateStatus("通话已结束");
-        resetUI();
-      });
-
-      session.on('failed', (e) => {
-        updateStatus("通话失败，请重试");
-        console.error('通话失败:', e);
-        resetUI();
-      });
-
-    } catch (error) {
-      console.error(error);
-      updateStatus("呼叫失败，请重试");
-      resetUI();
-    }
-  }
-
-  // 挂断
-  window.hangupCall = function () {
-    if (session) {
-      session.terminate();
-    }
-  };
-
-  // 恢复按钮状态
-  function resetUI() {
-    isCalling = false;
-    callButton.disabled = false;
-    hangupButton.disabled = true;
-    session = null;
-  }
-
-  // 页面切换提醒
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden && isCalling) {
-      console.warn("请保持页面在前台，以免影响通话");
-    }
-  });
-
-  // 点击弹窗以外区域关闭
-  callModal.addEventListener('click', function (e) {
-    if (e.target === callModal) {
-      closeCallModal();
-    }
-  });
+  callModal.classList.add('show');
 
 });
+
+
+// 点击取消，关闭拨号框
+
+cancelButton.addEventListener('click', function() {
+
+  callModal.classList.remove('show');
+
+});
+
+
+// 点击弹窗外面也可以关闭
+
+callModal.addEventListener('click', function(e) {
+
+  if (e.target === callModal) {
+
+    callModal.classList.remove('show');
+
+  }
+
+});
+
+
+// ==============================
+// SIP 注册
+// ==============================
+
+function startSIP() {
+
+  if (ua) return;
+
+  if (typeof JsSIP === 'undefined') {
+
+    console.error('JsSIP 加载失败');
+
+    return;
+
+  }
+
+  try {
+
+    const socket = new JsSIP.WebSocketInterface(SIP_WS_URL);
+
+    const configuration = {
+
+      sockets: [socket],
+
+      uri: SIP_URI,
+
+      password: SIP_PASSWORD,
+
+      display_name: '网页客户',
+
+      session_timers: false,
+
+      register: true
+
+    };
+
+    ua = new JsSIP.UA(configuration);
+
+    ua.on('registered', function() {
+
+      console.log('SIP 注册成功');
+
+    });
+
+    ua.on('registrationFailed', function(e) {
+
+      console.warn('SIP 注册失败', e);
+
+    });
+
+    ua.on('disconnected', function() {
+
+      console.warn('SIP WebSocket 断开');
+
+    });
+
+    ua.start();
+
+  } catch(error) {
+
+    console.error('SIP 初始化失败', error);
+
+  }
+
+}
+
+
+// ==============================
+// WebRTC 呼叫
+// ==============================
+
+function makeCall() {
+
+  if (isCalling) return;
+
+  isCalling = true;
+
+  callButton.disabled = true;
+
+  callStatus.textContent = '正在发起呼叫...';
+
+  try {
+
+    if (!ua) {
+
+      startSIP();
+
+    }
+
+    if (!ua) {
+
+      throw new Error('SIP 初始化失败');
+
+    }
+
+    session = ua.call(CALL_TARGET, {
+
+      mediaConstraints: {
+
+        audio: true,
+
+        video: false
+
+      },
+
+      rtcOfferConstraints: {
+
+        offerToReceiveAudio: 1,
+
+        offerToReceiveVideo: 0
+
+      }
+
+    });
+
+
+    // 接收远端音频
+
+    session.on('peerconnection', function(event) {
+
+      const pc = event.peerconnection;
+
+      pc.addEventListener('track', function(e) {
+
+        if (e.streams && e.streams[0]) {
+
+          audioRemote.srcObject = e.streams[0];
+
+          audioRemote.play().catch(function(error) {
+
+            console.warn('音频播放失败', error);
+
+          });
+
+        }
+
+      });
+
+    });
+
+
+    // 呼叫状态
+
+    session.on('progress', function() {
+
+      callStatus.textContent = '正在等待配送人员接听...';
+
+    });
+
+    session.on('accepted', function() {
+
+      callStatus.textContent = '通话已接通';
+
+    });
+
+    session.on('ended', function() {
+
+      callStatus.textContent = '通话已结束';
+
+      resetCall();
+
+    });
+
+    session.on('failed', function(error) {
+
+      console.error('呼叫失败', error);
+
+      callStatus.textContent = '暂时无法接通，请稍后再试';
+
+      resetCall();
+
+    });
+
+  } catch(error) {
+
+    console.error('呼叫启动失败', error);
+
+    callStatus.textContent = '暂时无法发起呼叫';
+
+    resetCall();
+
+  }
+
+}
+
+
+// ==============================
+// 点击拨号
+// ==============================
+
+dialButton.addEventListener('click', function() {
+
+  // 先关闭弹窗
+
+  callModal.classList.remove('show');
+
+  // 再执行 WebRTC 呼叫
+
+  makeCall();
+
+});
+
+
+// ==============================
+// 恢复页面状态
+// ==============================
+
+function resetCall() {
+
+  isCalling = false;
+
+  session = null;
+
+  callButton.disabled = false;
+
+}
+
+
+// ==============================
+// 页面加载后启动 SIP
+// 不显示注册失败提示
+// 不阻止用户点击拨号
+// ==============================
+
+startSIP();
+
 </script>
 
 </body>
