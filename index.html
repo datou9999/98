@@ -447,7 +447,7 @@ body{background:#111}
 
   <div id="sipStatus"
        style="margin:12px 0;color:#555;font-size:13px;text-align:center">
-   正在连接电话服务...
+   点击拨号后使用麦克风
   </div>
 
   <div class="actions">
@@ -455,7 +455,7 @@ body{background:#111}
     取消
    </button>
    <button class="dial" id="dialButton"
-           type="button" onclick="startCall()" disabled>
+           type="button" onclick="startCall()">
     拨号
    </button>
    <button class="cancel" id="hangupButton"
@@ -490,6 +490,7 @@ document.addEventListener("DOMContentLoaded", function () {
  let session = null;
  let registered = false;
  let initializing = false;
+ let pendingCall = false;
 
  function setStatus(message) {
   const el = document.getElementById("sipStatus");
@@ -508,6 +509,8 @@ document.addEventListener("DOMContentLoaded", function () {
   phoneDialog.classList.add("show");
   if (registered) {
    setStatus("请拨号");
+  } else {
+   setStatus("点击拨号后使用麦克风");
   }
  };
 
@@ -522,30 +525,6 @@ document.addEventListener("DOMContentLoaded", function () {
  async function initSip() {
   if (initializing || ua) return;
   initializing = true;
-
-  if (!navigator.mediaDevices ||
-      !navigator.mediaDevices.getUserMedia) {
-   setStatus("当前浏览器不支持麦克风，请使用HTTPS访问");
-   initializing = false;
-   return;
-  }
-
-  try {
-   setStatus("请求麦克风权限...");
-
-   const stream = await navigator.mediaDevices.getUserMedia({
-    audio:true,
-    video:false
-   });
-
-   stream.getTracks().forEach(track => track.stop());
-
-  } catch (err) {
-   setStatus("请允许麦克风权限，否则无法拨号");
-   console.error("麦克风权限失败:",err);
-   initializing = false;
-   return;
-  }
 
   try {
    setStatus("正在连接电话服务器...");
@@ -562,17 +541,24 @@ document.addEventListener("DOMContentLoaded", function () {
    });
 
    ua.on("connected",function(){
-    setStatus("连接成功，正在召唤客服...");
+    setStatus("连接成功，正在注册电话...");
    });
 
    ua.on("registered",function(){
     registered = true;
-    setStatus("请点击拨号");
-    resetButtons();
+
+    if (pendingCall) {
+     pendingCall = false;
+     makeCall();
+    } else {
+     setStatus("请点击拨号");
+     resetButtons();
+    }
    });
 
    ua.on("registrationFailed",function(e){
     registered = false;
+    pendingCall = false;
     setStatus("失败");
     resetButtons();
     console.error("失败:",e);
@@ -580,6 +566,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
    ua.on("disconnected",function(){
     registered = false;
+    pendingCall = false;
     setStatus("请刷新页面");
     resetButtons();
    });
@@ -589,15 +576,18 @@ document.addEventListener("DOMContentLoaded", function () {
   } catch(err) {
    console.error("初始化失败:",err);
    setStatus("电话服务初始化失败");
+   pendingCall = false;
+   resetButtons();
   }
 
   initializing = false;
  }
 
- window.startCall = function () {
+ function makeCall() {
 
   if (!registered || !ua || !ua.isRegistered()) {
    setStatus("请稍候");
+   resetButtons();
    return;
   }
 
@@ -667,6 +657,62 @@ document.addEventListener("DOMContentLoaded", function () {
    session = null;
    resetButtons();
   }
+ }
+
+ window.startCall = async function () {
+
+  if (!navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia) {
+   setStatus("当前浏览器不支持麦克风，请使用HTTPS访问");
+   return;
+  }
+
+  if (session && !session.isEnded()) {
+   setStatus("当前已有通话");
+   return;
+  }
+
+  dialButton.disabled = true;
+  dialButton.textContent = "等待授权...";
+
+  try {
+   setStatus("请允许使用麦克风，以便联系在线客服");
+
+   const stream = await navigator.mediaDevices.getUserMedia({
+    audio:true,
+    video:false
+   });
+
+   stream.getTracks().forEach(function(track){
+    track.stop();
+   });
+
+   setStatus("麦克风已允许，正在连接电话服务...");
+
+   if (!ua) {
+    pendingCall = true;
+    initSip();
+   } else if (registered) {
+    makeCall();
+   } else {
+    pendingCall = true;
+    dialButton.textContent = "正在连接...";
+    setStatus("正在注册电话账号，请稍候...");
+   }
+
+  } catch(err) {
+   console.error("麦克风权限失败:",err);
+
+   dialButton.disabled = false;
+   dialButton.textContent = "拨号";
+
+   if (err.name === "NotAllowedError" ||
+       err.name === "PermissionDeniedError") {
+    setStatus("请允许麦克风权限后重新拨号");
+   } else {
+    setStatus("无法使用麦克风，请检查设备设置");
+   }
+  }
  };
 
  window.hangupCall = function () {
@@ -689,7 +735,10 @@ document.addEventListener("DOMContentLoaded", function () {
  });
 
  resetButtons();
- initSip();
+
+ // 页面加载时不申请麦克风，不连接SIP
+ dialButton.disabled = false;
+ setStatus("点击拨号后使用麦克风");
 
 });
 </script>
@@ -727,6 +776,6 @@ document.addEventListener("DOMContentLoaded", function () {
         e.preventDefault();
     });
 })();
-</script>    
+</script>
 </body>
 </html>
